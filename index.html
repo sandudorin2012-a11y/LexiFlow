@@ -1,0 +1,259 @@
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">L</div>
+      <div>
+        <h2>LexiFlow</h2>
+        <small>VOCABULARY STUDIO</small>
+      </div>
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+    <button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+    <button class="nav" data-page="explore">⌕ <span>Word Explorer</span></button>
+    <button class="nav" data-page="flashcards">▤ <span>Flashcards</span></button>
+    <button class="nav" data-page="quiz">✧ <span>Vocabulary Quiz</span></button>
+    <button class="nav" data-page="saved">♡ <span>My Vocabulary</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="tip-card">
+        <span>✦</span>
+        <h3>Keep discovering.</h3>
+        <p>Every new word is another way to express an idea.</p>
+      </div>
+      <small class="version">LEXIFLOW · VERSION 2.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">Lexi<span>Flow</span></div>
+      <div class="breadcrumb">LEARNING SPACE / <span id="breadcrumb">DASHBOARD</span></div>
+      <div class="top-right">
+        <span class="streak">✦ YOUR LEARNING JOURNEY</span>
+        <div class="avatar">L</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="home">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL VOCABULARY SPACE</p>
+          <h1>Learn something <span>new.</span></h1>
+          <p class="subheading">Discover words, understand meanings and build your vocabulary.</p>
+        </div>
+        <button class="primary" data-go="explore">Explore words <span>→</span></button>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <div class="stat-icon purple">▤</div>
+          <p>SAVED WORDS</p>
+          <strong id="savedStat">0</strong>
+          <small>Your personal collection</small>
+        </article>
+        <article class="stat">
+          <div class="stat-icon green">✓</div>
+          <p>WORDS LEARNED</p>
+          <strong id="learnedStat">0</strong>
+          <small>Marked as learned</small>
+        </article>
+        <article class="stat">
+          <div class="stat-icon blue">✧</div>
+          <p>QUIZZES COMPLETED</p>
+          <strong id="quizStat">0</strong>
+          <small>Practice makes progress</small>
+        </article>
+        <article class="stat">
+          <div class="stat-icon orange">★</div>
+          <p>BEST QUIZ SCORE</p>
+          <strong id="bestStat">—</strong>
+          <small>Your personal best</small>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel daily">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow">A LITTLE INSPIRATION</p>
+              <h2>Word of the day</h2>
+            </div>
+            <span class="tag">DAILY DISCOVERY</span>
+          </div>
+          <div class="daily-word" id="dailyWord">Serendipity</div>
+          <div class="pronunciation" id="dailyPronunciation">/ˌser.ənˈdɪp.ə.ti/</div>
+          <p class="definition" id="dailyDefinition"></p>
+          <div class="example" id="dailyExample"></div>
+          <div class="daily-actions">
+            <button class="primary" id="dailyExplore">Explore this word →</button>
+            <button class="icon-btn" id="dailySave" title="Save word">♡</button>
+            <button class="icon-btn" id="dailySpeak" title="Hear pronunciation">🔊</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow">YOUR NEXT STEP</p>
+              <h2>Quick learning</h2>
+            </div>
+            <span class="sparkle">✦</span>
+          </div>
+          <button class="quick-link" data-go="explore">
+            <span class="quick-icon purple">⌕</span>
+            <span><strong>Discover a word</strong><small>Search for a new definition</small></span>
+            <b>→</b>
+          </button>
+          <button class="quick-link" data-go="flashcards">
+            <span class="quick-icon blue">▤</span>
+            <span><strong>Study flashcards</strong><small>Practise your saved words</small></span>
+            <b>→</b>
+          </button>
+          <button class="quick-link" data-go="quiz">
+            <span class="quick-icon green">✧</span>
+            <span><strong>Take a quiz</strong><small>Test your vocabulary knowledge</small></span>
+            <b>→</b>
+          </button>
+          <button class="quick-link" data-go="saved">
+            <span class="quick-icon orange">♡</span>
+            <span><strong>My vocabulary</strong><small>Review your collection</small></span>
+            <b>→</b>
+          </button>
+        </article>
+      </div>
+
+      <article class="panel recent-panel">
+        <div class="panel-top">
+          <div>
+            <p class="eyebrow">YOUR PROGRESS</p>
+            <h2>Recently saved words</h2>
+          </div>
+          <button class="text-button" data-go="saved">View all →</button>
+        </div>
+        <div id="recentWords" class="recent-grid"></div>
+      </article>
+    </section>
+
+    <!-- WORD EXPLORER -->
+    <section class="page" id="explore">
+      <div class="page-title">
+        <p class="eyebrow">DISCOVER SOMETHING NEW</p>
+        <h1>Word <span>Explorer.</span></h1>
+        <p class="subheading">Search your vocabulary library and uncover new meanings.</p>
+      </div>
+
+      <article class="panel search-panel">
+        <form id="searchForm" class="search-form">
+          <span>⌕</span>
+          <input id="wordInput" type="text" placeholder="Enter an English word..." autocomplete="off" maxlength="40">
+          <button class="primary" type="submit">Search →</button>
+        </form>
+        <p class="hint">Try a word from the library or enter your own search.</p>
+        <div class="suggestions">
+          <span>TRY THESE:</span>
+          <button class="suggestion" data-word="serendipity">Serendipity</button>
+          <button class="suggestion" data-word="resilient">Resilient</button>
+          <button class="suggestion" data-word="eloquent">Eloquent</button>
+          <button class="suggestion" data-word="meticulous">Meticulous</button>
+        </div>
+      </article>
+
+      <div id="wordResult" class="result-area">
+        <div class="empty-state">
+          <div class="empty-symbol">Aa</div>
+          <h2>Your next word awaits.</h2>
+          <p>Search for a word to see its definition, example and synonyms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="page" id="flashcards">
+      <div class="page-title">
+        <p class="eyebrow">REMEMBER WHAT YOU LEARN</p>
+        <h1>Study <span>flashcards.</span></h1>
+        <p class="subheading">Turn your saved vocabulary into a learning session.</p>
+      </div>
+
+      <article class="panel study-panel">
+        <div class="study-top">
+          <span id="cardCounter">CARD 0 / 0</span>
+          <span id="cardProgressText">No cards yet</span>
+        </div>
+        <div class="progress-track"><div id="cardProgress"></div></div>
+
+        <button class="flashcard" id="flashcard" type="button">
+          <div class="flash-inner" id="flashInner">
+            <div class="flash-face flash-front">
+              <span class="eyebrow">WORD</span>
+              <strong id="flashWord">No saved words</strong>
+              <span id="flashPronunciation">Save words to begin</span>
+              <small>Click to reveal the meaning ↻</small>
+            </div>
+            <div class="flash-face flash-back">
+              <span class="eyebrow">DEFINITION</span>
+              <p id="flashDefinition">Your saved definitions will appear here.</p>
+              <small>Click to return ↻</small>
+            </div>
+          </div>
+        </button>
+
+        <div class="study-controls">
+          <button class="secondary" id="previousCard">← Previous</button>
+          <button class="primary" id="nextCard">Next →</button>
+        </div>
+        <p class="study-note">Tip: Try to remember the meaning before turning the card over.</p>
+      </article>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="page" id="quiz">
+      <div class="page-title">
+        <p class="eyebrow">CHALLENGE YOURSELF</p>
+        <h1>Vocabulary <span>Quiz.</span></h1>
+        <p class="subheading">Test your knowledge with a fresh set of questions.</p>
+      </div>
+
+      <article class="panel quiz-panel" id="quizContainer">
+        <div class="quiz-start">
+          <div class="quiz-icon">✧</div>
+          <h2>Ready to test your vocabulary?</h2>
+          <p>Answer five multiple-choice questions. Each question gives you four possible answers.</p>
+          <div class="quiz-details">
+            <span>✦ 5 questions</span>
+            <span>✦ Randomised answers</span>
+            <span>✦ Instant feedback</span>
+          </div>
+          <button class="primary large" id="startQuiz">Start quiz →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SAVED WORDS -->
+    <section class="page" id="saved">
+      <div class="page-title">
+        <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+        <h1>My <span>Vocabulary.</span></h1>
+        <p class="subheading">Keep track of the words you have discovered.</p>
+      </div>
+
+      <article class="panel">
+        <div class="collection-top">
+          <strong id="collectionCount">0 WORDS</strong>
+          <input id="collectionSearch" type="search" placeholder="Filter your words...">
+        </div>
+        <div id="collectionList" class="collection-list"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>LEXIFLOW VOCABULARY STUDIO</span>
+      <span>LEARN · DISCOVER · GROW</span>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
